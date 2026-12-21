@@ -1,0 +1,249 @@
+{
+ "model": "XGBoost pipeline (one-hot encoding + gradient-boosted trees)",
+ "model_version": "1.0.0",
+ "data_version": "curated v1.0",
+ "settings": "n_estimators=600, learning_rate=0.03, max_depth=4, min_child_weight=10",
+ "seed": 42,
+ "target": "readmit_30 = 1 if readmitted == '<30' else 0",
+ "prediction_point": "at discharge, for encounters not ending in death or hospice care",
+ "features": [
+  "age_years",
+  "time_in_hospital",
+  "num_lab_procedures",
+  "num_procedures",
+  "num_medications",
+  "number_outpatient",
+  "number_emergency",
+  "number_inpatient",
+  "number_diagnoses",
+  "n_drugs_used",
+  "n_drugs_changed",
+  "admission_type_group",
+  "admission_source_group",
+  "discharge_group",
+  "medical_specialty_group",
+  "diag_1_group",
+  "diag_2_group",
+  "diag_3_group",
+  "max_glu_serum",
+  "A1Cresult",
+  "insulin",
+  "metformin",
+  "change",
+  "diabetesMed"
+ ],
+ "numeric_ranges_in_training": {
+  "age_years": [
+   5,
+   95
+  ],
+  "time_in_hospital": [
+   1,
+   14
+  ],
+  "num_lab_procedures": [
+   1,
+   129
+  ],
+  "num_procedures": [
+   0,
+   6
+  ],
+  "num_medications": [
+   1,
+   81
+  ],
+  "number_outpatient": [
+   0,
+   42
+  ],
+  "number_emergency": [
+   0,
+   42
+  ],
+  "number_inpatient": [
+   0,
+   19
+  ],
+  "number_diagnoses": [
+   1,
+   16
+  ],
+  "n_drugs_used": [
+   0,
+   6
+  ],
+  "n_drugs_changed": [
+   0,
+   4
+  ]
+ },
+ "categorical_levels": {
+  "admission_type_group": [
+   "Elective",
+   "Emergency",
+   "Not recorded",
+   "Other (newborn, trauma)",
+   "Urgent"
+  ],
+  "admission_source_group": [
+   "Emergency room",
+   "Not recorded",
+   "Other",
+   "Referral",
+   "Transfer"
+  ],
+  "discharge_group": [
+   "Care facility",
+   "Home",
+   "Home with health service",
+   "Left against advice",
+   "Not recorded",
+   "Other hospital",
+   "Outpatient or same hospital"
+  ],
+  "medical_specialty_group": [
+   "Cardiology",
+   "Emergency/Trauma",
+   "Family/GeneralPractice",
+   "InternalMedicine",
+   "Nephrology",
+   "Not recorded",
+   "Orthopedics",
+   "Other specialty",
+   "Psychiatry",
+   "Pulmonology",
+   "Radiologist",
+   "Surgery-General"
+  ],
+  "diag_1_group": [
+   "Blood",
+   "Circulatory",
+   "Congenital",
+   "Diabetes",
+   "Digestive",
+   "Endocrine (not diabetes)",
+   "External causes (E codes)",
+   "Genitourinary",
+   "Infectious",
+   "Injury and poisoning",
+   "Mental",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Nervous system",
+   "Pregnancy",
+   "Respiratory",
+   "Skin",
+   "Supplementary (V codes)",
+   "Symptoms, ill-defined"
+  ],
+  "diag_2_group": [
+   "Blood",
+   "Circulatory",
+   "Congenital",
+   "Diabetes",
+   "Digestive",
+   "Endocrine (not diabetes)",
+   "External causes (E codes)",
+   "Genitourinary",
+   "Infectious",
+   "Injury and poisoning",
+   "Mental",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Nervous system",
+   "Pregnancy",
+   "Respiratory",
+   "Skin",
+   "Supplementary (V codes)",
+   "Symptoms, ill-defined"
+  ],
+  "diag_3_group": [
+   "Blood",
+   "Circulatory",
+   "Congenital",
+   "Diabetes",
+   "Digestive",
+   "Endocrine (not diabetes)",
+   "External causes (E codes)",
+   "Genitourinary",
+   "Infectious",
+   "Injury and poisoning",
+   "Mental",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Nervous system",
+   "Pregnancy",
+   "Respiratory",
+   "Skin",
+   "Supplementary (V codes)",
+   "Symptoms, ill-defined"
+  ],
+  "max_glu_serum": [
+   ">200",
+   ">300",
+   "Norm",
+   "Not measured"
+  ],
+  "A1Cresult": [
+   ">7",
+   ">8",
+   "Norm",
+   "Not measured"
+  ],
+  "insulin": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "metformin": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "change": [
+   "Ch",
+   "No"
+  ],
+  "diabetesMed": [
+   "No",
+   "Yes"
+  ]
+ },
+ "threshold": 0.155,
+ "threshold_rule": "maximum F1 on the validation set",
+ "base_rate": 0.11389456124708792,
+ "training": {
+  "encounters": 69538,
+  "patients": 48988
+ },
+ "test_metrics": {
+  "ROC-AUC": 0.6605,
+  "PR-AUC": 0.2113,
+  "Brier": 0.097,
+  "precision": 0.2051,
+  "recall": 0.3649,
+  "F1": 0.2626,
+  "specificity": 0.8181,
+  "flagged_%": 20.2804
+ },
+ "output": {
+  "probability": "estimated probability of a readmission within 30 days (0 to 1)",
+  "predicted_class": "1 if probability >= threshold",
+  "threshold": "decision threshold used",
+  "top_factors": "the three inputs that moved this estimate most (model contributions, log-odds)",
+  "disclaimer": "learning and research prototype, not a clinical tool"
+ },
+ "libraries": {
+  "python-packages": {
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.2.0",
+   "pandas": "3.1.2"
+  }
+ }
+}
