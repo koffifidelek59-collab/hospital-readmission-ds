@@ -1,0 +1,92 @@
+[
+ {
+  "file": "fig01_missing.png",
+  "number": "1.1",
+  "title": "Where the file is incomplete",
+  "caption": "Share of the 101,766 encounters with a missing value, by column. Weight is almost never recorded and is dropped; the medical specialty and the payer are missing for about half and two fifths of the encounters. The three diagnosis columns and race are almost complete. The two laboratory fields are not shown: their 'None' means that the test was not done, which is information, not a gap."
+ },
+ {
+  "file": "fig02_outcome.png",
+  "number": "1.2",
+  "title": "The outcome: three classes, one binary target",
+  "caption": "Left: the three classes of the field readmitted (counts on the bars). Right: the binary target of the brief, <30 days against everything else. Only one encounter in nine is followed by a readmission within 30 days: the classes are imbalanced, which is why accuracy alone will not be used to judge a model."
+ },
+ {
+  "file": "fig03_patients.png",
+  "number": "1.3",
+  "title": "One patient, several encounters",
+  "caption": "Left: number of patients by how many encounters they have in the file. Right: <30 rate of the encounters of these patients. The rate climbs steeply with the number of encounters. This is partly circular: a readmission creates a new encounter in the file, so the count of encounters contains future information. It can never be a model input, and the encounters of one patient must stay together when the data are split."
+ },
+ {
+  "file": "fig04_age_gender.png",
+  "number": "2.1",
+  "title": "Age and gender",
+  "caption": "<30 rate with its 95 % interval (dot and bar) and, in grey, the number of encounters, by age band (left) and gender (right). The dashed line is the overall rate. Hollow dots are groups of fewer than 500 encounters, too small to interpret. Above 40 years the rate varies little (9.7 to 12.1 %); men and women do not differ."
+ },
+ {
+  "file": "fig05_admission_discharge.png",
+  "number": "2.2",
+  "title": "Where the patient came from, and where the patient went",
+  "caption": "<30 rate with 95 % interval (grey: encounters) by admission type and source (left) and by discharge group (right). Admission matters little (9.9 to 11.7 % in the large groups). Discharge matters much more: patients sent to a care facility or another hospital come back almost twice as often as those sent home (16.3 and 17.3 % against 9.3 %). No patient who died is readmitted, which confirms that these encounters must leave the modelling data."
+ },
+ {
+  "file": "fig06_utilisation.png",
+  "number": "2.3",
+  "title": "Past hospital use is the strongest signal",
+  "caption": "Left: <30 rate by length of stay. Right: <30 rate by the number of visits in the year before the encounter. Each prior inpatient stay raises the rate: from 8.4 % with none to 25.7 % with three or more, three times higher. Emergency visits show the same gradient; outpatient visits a weaker one. A longer stay goes with a higher rate up to 7 to 9 days."
+ },
+ {
+  "file": "fig07_diagnosis_medication.png",
+  "number": "2.4",
+  "title": "Diagnoses and medication",
+  "caption": "Left: <30 rate by group of the primary diagnosis, largest groups first (grey: encounters; the 22 encounters with a missing or E code are not shown); hollow dots have fewer than 500 encounters. Right: <30 rate by medication pattern. Diabetes as primary diagnosis, injuries and V codes sit above the average; symptoms, musculoskeletal and pregnancy below. More medications, a change of treatment and insulin adjustments go with a higher rate. All differences are a few points: no single field separates the patients well."
+ },
+ {
+  "file": "fig08_cv_models.png",
+  "number": "3.1",
+  "title": "Four model families, compared fairly",
+  "caption": "Each dot is one of the five grouped folds; the bar is the mean. Left: ROC-AUC (0.5 = chance). Right: PR-AUC, whose chance level is the share of <30 encounters (dashed, 11.4 %). Gradient-boosted trees (XGBoost) and the random forest lead, logistic regression follows closely, the single decision tree is last. The gaps between families are small compared with the spread between folds."
+ },
+ {
+  "file": "fig09_threshold.png",
+  "number": "4.1",
+  "title": "The threshold trade-off",
+  "caption": "Validation set, XGBoost. Left: as the threshold rises, precision rises and recall falls; F1 peaks at 0.155 (vertical line). Right: the share of encounters flagged at each threshold. A lower threshold finds more future readmissions but flags many more patients; the right choice depends on how many patients the care team can follow up."
+ },
+ {
+  "file": "fig10_roc_pr.png",
+  "number": "4.2",
+  "title": "How well the model separates the two outcomes",
+  "caption": "Test set. Left: ROC curve; the diagonal is a random ranking. Right: precision-recall curve; the dashed line is the share of <30 encounters (11.4 %), the precision of a random list. Dots mark the chosen thresholds. Both models are clearly better than chance and close to each other; XGBoost is slightly above the logistic regression over most of the range."
+ },
+ {
+  "file": "fig11_confusion.png",
+  "number": "4.3",
+  "title": "Right and wrong decisions at the chosen threshold",
+  "caption": "Test set, XGBoost, threshold 0.155. Each cell gives the number of encounters and, in brackets, the number per 1,000 discharges. The bottom-left cell holds the false negatives: patients readmitted within 30 days whom the model did not flag. The top-right cell holds the false alarms. The two kinds of error cannot both be reduced by moving the threshold: one falls only if the other rises."
+ },
+ {
+  "file": "fig12_calibration.png",
+  "number": "4.4",
+  "title": "Calibrated risks and a steep risk gradient",
+  "caption": "Left: observed <30 rate against mean predicted risk in the ten deciles of predicted risk (test set); points on the diagonal mean that the probabilities can be read as risks. Right: observed rate in each decile. The tenth of encounters with the highest predicted risk come back 2.2 times as often as the average; the lowest tenth 0.4 times."
+ },
+ {
+  "file": "fig13_decision_curve.png",
+  "number": "4.5",
+  "title": "Decision curve",
+  "caption": "Net benefit on the test set, per 1,000 encounters, against the threshold probability. Where the model's curve lies above both simple policies (follow up everybody, follow up nobody), acting on the model is better than either. On this test set this holds over 2 % to 40 % (39 of the 39 thresholds shown): wherever the care team sets its tolerance for false alarms in this range, the model adds value. The two models are almost indistinguishable here."
+ },
+ {
+  "file": "fig14_subgroups.png",
+  "number": "4.6",
+  "title": "The model across groups",
+  "caption": "Test set, XGBoost; encounters in brackets. Left: ROC-AUC by group; the dashed line is the value on all test encounters. Right: recall (share of <30 readmissions flagged, dots) and share of encounters flagged (bars) at the chosen threshold. Hollow dots are groups of fewer than 500 encounters, not interpretable (one, 'race: Other', lies off the left scale at 0.54). Ranking quality is close for women and men and for the two large race groups, but lower for patients aged 70 and over than for those under 50; recall is lower for men. Differences of this size must be reported to the users of the model."
+ },
+ {
+  "file": "fig15_explain.png",
+  "number": "4.7",
+  "title": "What the model listens to",
+  "caption": "Left: mean absolute SHAP contribution of each input to the log-odds of the predictions (XGBoost, test set), top 12; one-hot levels are summed back to their input. Prior inpatient stays and the discharge group dominate, followed by the three diagnosis groups. Right: average contribution of number_inpatient by its value: no prior stay lowers the estimate, and each additional stay raises it further. These are associations learnt from the data, not causes."
+ }
+]
