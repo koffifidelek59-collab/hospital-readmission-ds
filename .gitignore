@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Outputs written by the reproduction check of Godwin's script
+external/godwin_final_v1.2/outputs/final/reproduce_check/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

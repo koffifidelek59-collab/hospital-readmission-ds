@@ -1,0 +1,26 @@
+# Conda environment of the AMDOR readmission risk project (week 3, programme 03).
+#
+# In Anaconda Prompt, from this folder:
+#   conda env create -f environment.yml
+#   conda activate amdor-readmission
+#   jupyter lab        then open readmission_team_final.ipynb (final team model) or readmission_risk_prediction.ipynb (week 3)
+#
+# Update after a change of this file:  conda env update -f environment.yml --prune
+# Remove the environment:              conda env remove -n amdor-readmission
+name: amdor-readmission
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas=3.1.2
+  - numpy=2.4.6
+  - scikit-learn=1.9.1
+  - xgboost=3.2.0
+  - matplotlib=3.11.2
+  - joblib=1.6.0
+  - fastapi=0.165.2
+  - uvicorn=0.55.0
+  - httpx=0.29.0
+  - pytest
+  - jupyterlab
+  - ipykernel=7.4.0
