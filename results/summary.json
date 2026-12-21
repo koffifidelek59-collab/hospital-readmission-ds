@@ -1,0 +1,754 @@
+{
+ "n_rows": 101766,
+ "n_cols": 49,
+ "n_patients": 71518,
+ "missing": {
+  "weight": 96.86,
+  "medical_specialty": 49.08,
+  "payer_code": 39.56,
+  "race": 2.23,
+  "diag_3": 1.4,
+  "diag_2": 0.35,
+  "diag_1": 0.02,
+  "gender": 0.0
+ },
+ "not_measured": {
+  "max_glu_serum": 96420,
+  "A1Cresult": 84748
+ },
+ "curated_columns": 70,
+ "checks_passed": 11,
+ "kpi": {
+  "1. Total encounters": "101,766",
+  "2. Unique patients": "71,518",
+  "3. 30-day readmission rate": "11.16 %",
+  "4. Later readmission rate": "34.93 %",
+  "5. No readmission rate": "53.91 %",
+  "6. Any readmission rate": "46.09 %",
+  "7. Average length of stay": "4.40 days",
+  "8. Average medications": "16.02",
+  "9. Repeat-patient share": "23.45 %",
+  "10. Patient-level 30-day rate": "12.35 %"
+ },
+ "n_lt30": 11357,
+ "n_gt30": 35545,
+ "n_no": 54864,
+ "rate30": 0.11159915885462728,
+ "repeat_share": 0.23452837048015884,
+ "patient_rate30": 0.1235213512682122,
+ "a9": {
+  "1": [
+   54745,
+   3.96
+  ],
+  "2": [
+   10434,
+   14.95
+  ],
+  "3": [
+   3328,
+   19.17
+  ],
+  "4": [
+   1421,
+   21.2
+  ],
+  "5+": [
+   1590,
+   28.15
+  ]
+ },
+ "max_enc": 40,
+ "discharge": {
+  "Outpatient or same hospital": [
+   49,
+   22.45
+  ],
+  "Other hospital": [
+   2278,
+   17.25
+  ],
+  "Care facility": [
+   18469,
+   16.32
+  ],
+  "Left against advice": [
+   623,
+   14.45
+  ],
+  "Home with health service": [
+   13010,
+   12.71
+  ],
+  "Not recorded": [
+   4680,
+   11.77
+  ],
+  "Home": [
+   60234,
+   9.3
+  ],
+  "Hospice": [
+   771,
+   5.58
+  ],
+  "Expired": [
+   1652,
+   0.0
+  ]
+ },
+ "los": {
+  "1–3": 9.69,
+  "4–6": 12.07,
+  "7–9": 13.5,
+  "10–14": 12.76
+ },
+ "inpatient": {
+  "0": [
+   67630,
+   8.44
+  ],
+  "1": [
+   19521,
+   12.92
+  ],
+  "2": [
+   7566,
+   17.43
+  ],
+  "3+": [
+   7049,
+   25.66
+  ]
+ },
+ "emergency": {
+  "0": 10.47,
+  "1": 14.35,
+  "2": 18.27,
+  "3+": 24.94
+ },
+ "outpatient": {
+  "0": 10.67,
+  "1": 13.92,
+  "2": 13.75,
+  "3+": 12.98
+ },
+ "diag": {
+  "Circulatory": [
+   30336,
+   11.45
+  ],
+  "Respiratory": [
+   10407,
+   10.69
+  ],
+  "Digestive": [
+   9208,
+   10.49
+  ],
+  "Diabetes": [
+   8757,
+   12.98
+  ],
+  "Symptoms, ill-defined": [
+   7636,
+   9.0
+  ],
+  "Injury and poisoning": [
+   6974,
+   12.25
+  ],
+  "Genitourinary": [
+   5078,
+   10.81
+  ],
+  "Musculoskeletal": [
+   4957,
+   9.5
+  ],
+  "Neoplasms": [
+   3433,
+   10.08
+  ],
+  "Infectious": [
+   2768,
+   11.45
+  ],
+  "Endocrine (not diabetes)": [
+   2702,
+   12.14
+  ],
+  "Skin": [
+   2530,
+   9.88
+  ],
+  "Mental": [
+   2262,
+   12.2
+  ],
+  "Supplementary (V codes)": [
+   1644,
+   16.18
+  ],
+  "Nervous system": [
+   1211,
+   10.32
+  ],
+  "Blood": [
+   1103,
+   13.42
+  ],
+  "Pregnancy": [
+   687,
+   6.11
+  ],
+  "Congenital": [
+   51,
+   7.84
+  ],
+  "Missing": [
+   21,
+   23.81
+  ],
+  "External causes (E codes)": [
+   1,
+   0.0
+  ]
+ },
+ "meds": {
+  "medications given: 1–10": 9.06,
+  "medications given: 11–20": 11.46,
+  "medications given: 21–30": 12.87,
+  "medications given: 31+": 12.43,
+  "medication changed: Ch": 11.82,
+  "medication changed: No": 10.59,
+  "diabetes medication: No": 9.6,
+  "diabetes medication: Yes": 11.63,
+  "insulin: No": 10.04,
+  "insulin: Down": 13.9,
+  "insulin: Steady": 11.13,
+  "insulin: Up": 12.99,
+  "HbA1c test: Not measured": 11.42,
+  "HbA1c test: Norm": 9.66,
+  "HbA1c test: >7": 10.05,
+  "HbA1c test: >8": 9.87
+ },
+ "n_features": 24,
+ "n_num": 11,
+ "n_cat": 13,
+ "n_model": 99343,
+ "n_model_patients": 69990,
+ "n_removed": 2423,
+ "split": {
+  "train": [
+   69538,
+   48988,
+   11.39
+  ],
+  "validation": [
+   14899,
+   10509,
+   11.38
+  ],
+  "test": [
+   14906,
+   10493,
+   11.4
+  ]
+ },
+ "baseline_val": {
+  "ROC-AUC": 0.663,
+  "PR-AUC": 0.2204,
+  "Brier": 0.0966,
+  "precision": 0.4512,
+  "recall": 0.0218,
+  "F1": 0.0416,
+  "specificity": 0.9966,
+  "accuracy": 0.8857,
+  "flagged_%": 0.5504,
+  "TP": 37.0,
+  "FP": 45.0,
+  "FN": 1658.0,
+  "TN": 13159.0
+ },
+ "baseline_val_rate": {
+  "ROC-AUC": 0.663,
+  "PR-AUC": 0.2204,
+  "Brier": 0.0966,
+  "precision": 0.1778,
+  "recall": 0.5569,
+  "F1": 0.2696,
+  "specificity": 0.6695,
+  "accuracy": 0.6567,
+  "flagged_%": 35.6266,
+  "TP": 944.0,
+  "FP": 4364.0,
+  "FN": 751.0,
+  "TN": 8840.0
+ },
+ "accuracy_nothing": 0.8862,
+ "cv_best": {
+  "Logistic regression": {
+   "settings": "C=0.01",
+   "roc_auc": 0.6568,
+   "roc_sd": 0.0068,
+   "pr_auc": 0.2047,
+   "brier": 0.0975
+  },
+  "Decision tree": {
+   "settings": "max_depth=8, min_samples_leaf=200",
+   "roc_auc": 0.6468,
+   "roc_sd": 0.0085,
+   "pr_auc": 0.1966,
+   "brier": 0.0978
+  },
+  "Random forest": {
+   "settings": "max_depth=None, min_samples_leaf=20",
+   "roc_auc": 0.6683,
+   "roc_sd": 0.0084,
+   "pr_auc": 0.2154,
+   "brier": 0.0971
+  },
+  "XGBoost": {
+   "settings": "n_estimators=600, learning_rate=0.03, max_depth=4, min_child_weight=10",
+   "roc_auc": 0.6683,
+   "roc_sd": 0.0075,
+   "pr_auc": 0.2199,
+   "brier": 0.0965
+  }
+ },
+ "imbalance": {
+  "Logistic regression, unweighted": {
+   "roc_auc": 0.6659,
+   "pr_auc": 0.2207,
+   "brier": 0.0966,
+   "mean_pred": 11.47
+  },
+  "Logistic regression, class_weight='balanced'": {
+   "roc_auc": 0.6665,
+   "pr_auc": 0.2201,
+   "brier": 0.2274,
+   "mean_pred": 47.06
+  },
+  "XGBoost, unweighted": {
+   "roc_auc": 0.6806,
+   "pr_auc": 0.243,
+   "brier": 0.0952,
+   "mean_pred": 11.47
+  },
+  "XGBoost, scale_pos_weight=7.8": {
+   "roc_auc": 0.6776,
+   "pr_auc": 0.2363,
+   "brier": 0.2167,
+   "mean_pred": 45.26
+  }
+ },
+ "pos_weight": 7.78,
+ "final_model": "XGBoost",
+ "final_settings": "n_estimators=600, learning_rate=0.03, max_depth=4, min_child_weight=10",
+ "val": {
+  "Logistic regression": {
+   "roc_auc": 0.6659,
+   "pr_auc": 0.2207,
+   "brier": 0.0966
+  },
+  "Decision tree": {
+   "roc_auc": 0.6533,
+   "pr_auc": 0.2104,
+   "brier": 0.0968
+  },
+  "Random forest": {
+   "roc_auc": 0.6782,
+   "pr_auc": 0.2357,
+   "brier": 0.0962
+  },
+  "XGBoost": {
+   "roc_auc": 0.6806,
+   "pr_auc": 0.243,
+   "brier": 0.0952
+  }
+ },
+ "threshold": 0.155,
+ "threshold_lr": 0.125,
+ "thr_options": {
+  "maximum F1 (chosen)": {
+   "threshold": 0.155,
+   "flagged": 19.83,
+   "precision": 0.2363,
+   "recall": 0.4118,
+   "F1": 0.3003
+  },
+  "flag the top 10 %": {
+   "threshold": 0.1948,
+   "flagged": 10.0,
+   "precision": 0.296,
+   "recall": 0.2602,
+   "F1": 0.2769
+  },
+  "flag the top 30 %": {
+   "threshold": 0.1303,
+   "flagged": 30.0,
+   "precision": 0.1989,
+   "recall": 0.5245,
+   "F1": 0.2884
+  }
+ },
+ "test": {
+  "ROC-AUC": 0.6605,
+  "PR-AUC": 0.2113,
+  "Brier": 0.097,
+  "precision": 0.2051,
+  "recall": 0.3649,
+  "F1": 0.2626,
+  "specificity": 0.8181,
+  "accuracy": 0.7664,
+  "flagged_%": 20.2804,
+  "TP": 620.0,
+  "FP": 2403.0,
+  "FN": 1079.0,
+  "TN": 10804.0
+ },
+ "test_lr": {
+  "ROC-AUC": 0.6518,
+  "PR-AUC": 0.2018,
+  "Brier": 0.0979,
+  "precision": 0.1855,
+  "recall": 0.4632,
+  "F1": 0.2649,
+  "specificity": 0.7383,
+  "accuracy": 0.707,
+  "flagged_%": 28.465,
+  "TP": 787.0,
+  "FP": 3456.0,
+  "FN": 912.0,
+  "TN": 9751.0
+ },
+ "test_ci": {
+  "ROC-AUC": "0.646 to 0.676",
+  "PR-AUC": "0.190 to 0.236",
+  "Brier": "0.093 to 0.101",
+  "precision": "0.189 to 0.222",
+  "recall": "0.337 to 0.393",
+  "F1": "0.243 to 0.282",
+  "specificity": "0.809 to 0.826"
+ },
+ "test_diff": {
+  "ROC-AUC": [
+   0.0086,
+   "0.003 to 0.014"
+  ],
+  "PR-AUC": [
+   0.0096,
+   "0.003 to 0.017"
+  ],
+  "Brier": [
+   -0.0009,
+   "-0.001 to -0.000"
+  ],
+  "precision": [
+   0.0196,
+   "0.010 to 0.029"
+  ],
+  "recall": [
+   -0.0983,
+   "-0.118 to -0.078"
+  ],
+  "F1": [
+   -0.0023,
+   "-0.015 to 0.009"
+  ],
+  "specificity": [
+   0.0797,
+   "0.074 to 0.086"
+  ]
+ },
+ "n_test": 14906,
+ "n_test_patients": 10493,
+ "test_rate": 0.11398094726955588,
+ "per1000": {
+  "TN": 725,
+  "FP": 161,
+  "FN": 72,
+  "TP": 42
+ },
+ "deciles": {
+  "1": [
+   4.06,
+   4.49,
+   0.39,
+   3.9
+  ],
+  "2": [
+   5.55,
+   5.43,
+   0.48,
+   4.8
+  ],
+  "3": [
+   6.65,
+   6.17,
+   0.54,
+   5.4
+  ],
+  "4": [
+   7.72,
+   8.12,
+   0.71,
+   7.1
+  ],
+  "5": [
+   8.9,
+   8.99,
+   0.79,
+   7.9
+  ],
+  "6": [
+   10.39,
+   11.87,
+   1.04,
+   10.4
+  ],
+  "7": [
+   12.14,
+   13.62,
+   1.2,
+   11.9
+  ],
+  "8": [
+   14.27,
+   14.29,
+   1.25,
+   12.5
+  ],
+  "9": [
+   17.3,
+   16.31,
+   1.43,
+   14.3
+  ],
+  "10": [
+   26.26,
+   24.68,
+   2.17,
+   21.7
+  ]
+ },
+ "calibration": {
+  "XGBoost": [
+   0.00800000037997961,
+   0.934
+  ],
+  "logistic regression": [
+   0.003,
+   0.921
+  ]
+ },
+ "top_decile_share": 21.7,
+ "top3_share": 48.5,
+ "dca_n_above": 39,
+ "dca_n": 39,
+ "dca_positive_from": 0.02,
+ "dca_positive_to": 0.39999999999999997,
+ "nb_at_thr": 12.0,
+ "audit": {
+  "gender: Female": {
+   "n": 8169,
+   "obs": 11.68,
+   "auc": 0.669,
+   "recall": 0.398,
+   "flag": 22.1
+  },
+  "gender: Male": {
+   "n": 6737,
+   "obs": 11.06,
+   "auc": 0.649,
+   "recall": 0.322,
+   "flag": 18.1
+  },
+  "race: AfricanAmerican": {
+   "n": 2853,
+   "obs": 11.04,
+   "auc": 0.648,
+   "recall": 0.362,
+   "flag": 21.4
+  },
+  "race: Asian": {
+   "n": 75,
+   "obs": 5.33,
+   "auc": 0.507,
+   "recall": 0.0,
+   "flag": 5.3
+  },
+  "race: Caucasian": {
+   "n": 11160,
+   "obs": 11.75,
+   "auc": 0.663,
+   "recall": 0.371,
+   "flag": 20.6
+  },
+  "race: Hispanic": {
+   "n": 266,
+   "obs": 8.65,
+   "auc": 0.734,
+   "recall": 0.435,
+   "flag": 16.9
+  },
+  "race: Not recorded": {
+   "n": 355,
+   "obs": 7.89,
+   "auc": 0.612,
+   "recall": 0.286,
+   "flag": 13.5
+  },
+  "race: Other": {
+   "n": 197,
+   "obs": 9.14,
+   "auc": 0.545,
+   "recall": 0.111,
+   "flag": 8.6
+  },
+  "age group: 50 to 69": {
+   "n": 5806,
+   "obs": 10.04,
+   "auc": 0.667,
+   "recall": 0.353,
+   "flag": 18.7
+  },
+  "age group: 70 and over": {
+   "n": 6674,
+   "obs": 12.72,
+   "auc": 0.63,
+   "recall": 0.362,
+   "flag": 22.9
+  },
+  "age group: under 50": {
+   "n": 2426,
+   "obs": 11.01,
+   "auc": 0.705,
+   "recall": 0.401,
+   "flag": 16.7
+  }
+ },
+ "sensitive_val": {
+  "XGBoost without race and gender (chosen)": [
+   0.6806,
+   0.243
+  ],
+  "XGBoost with race and gender": [
+   0.6804,
+   0.2436
+  ]
+ },
+ "importance": [
+  [
+   "number_inpatient",
+   0.2999,
+   1
+  ],
+  [
+   "discharge_group",
+   0.2788,
+   2
+  ],
+  [
+   "diag_1_group",
+   0.1551,
+   3
+  ],
+  [
+   "diag_2_group",
+   0.0987,
+   8
+  ],
+  [
+   "diag_3_group",
+   0.0944,
+   16
+  ],
+  [
+   "medical_specialty_group",
+   0.0621,
+   14
+  ],
+  [
+   "number_diagnoses",
+   0.0566,
+   10
+  ],
+  [
+   "age_years",
+   0.0483,
+   5
+  ]
+ ],
+ "inpatient_shap": {
+  "0": -0.268,
+  "1": 0.132,
+  "2": 0.472,
+  "3": 0.669,
+  "4": 0.758,
+  "5": 1.395
+ },
+ "odds_ratios": [
+  [
+   "number_inpatient",
+   1.378
+  ],
+  [
+   "discharge_group_Home",
+   0.733
+  ],
+  [
+   "diag_2_group_Neoplasms",
+   1.265
+  ],
+  [
+   "discharge_group_Care facility",
+   1.237
+  ],
+  [
+   "discharge_group_Other hospital",
+   1.215
+  ],
+  [
+   "diag_1_group_Supplementary (V codes)",
+   1.213
+  ]
+ ],
+ "api": {
+  "encounter A (valid)": [
+   200,
+   0.2794,
+   "flag for follow-up review",
+   "inpatient stays in the past year (3) raises; discharge destination (Care facility) raises; secondary diagnosis group (Diabetes) raises"
+  ],
+  "encounter B (valid)": [
+   200,
+   0.0342,
+   "no flag",
+   "inpatient stays in the past year (0) lowers; discharge destination (Home) lowers; primary diagnosis group (Musculoskeletal) lowers"
+  ],
+  "length of stay 30 days (invalid)": [
+   422,
+   null,
+   "rejected",
+   "time_in_hospital: Input should be less than or equal to 14"
+  ],
+  "diagnosis 'heart' (invalid)": [
+   422,
+   null,
+   "rejected",
+   "diag_1: Value error, expected an ICD-9-CM code such as 428, 250.83, V57 or E888"
+  ],
+  "discharge code 11, expired (out of scope)": [
+   422,
+   null,
+   "rejected",
+   "out of scope: the discharge code means death or hospice care, after which the model was not trained to estimate a readmission"
+  ]
+ },
+ "api_gap": 1.4305114759416426e-08,
+ "repro_gap": 0.0,
+ "acceptance_passed": 8,
+ "n_acceptance": 8
+}

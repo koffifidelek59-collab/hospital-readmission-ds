@@ -1,0 +1,21 @@
+{
+"number": "4.5",
+"title": "Leaving the sensitive fields out costs nothing (validation set)",
+"columns": [
+"model",
+"ROC-AUC",
+"PR-AUC"
+],
+"rows": [
+[
+"XGBoost without race and gender (chosen)",
+"0.6806",
+"0.2430"
+],
+[
+"XGBoost with race and gender",
+"0.6804",
+"0.2436"
+]
+]
+}

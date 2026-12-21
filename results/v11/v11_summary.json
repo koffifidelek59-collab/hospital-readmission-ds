@@ -1,0 +1,159 @@
+{
+  "version": "1.1.0",
+  "features": [
+    "age_years",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "n_drugs_used",
+    "admission_type_group",
+    "admission_source_group",
+    "discharge_group",
+    "medical_specialty_group",
+    "diag_1_group",
+    "diag_2_group",
+    "diag_3_group",
+    "A1Cresult",
+    "insulin",
+    "metformin"
+  ],
+  "raw_fields": [
+    "age",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "medical_specialty",
+    "diag_1",
+    "diag_2",
+    "diag_3",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "examide",
+    "citoglipton",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone"
+  ],
+  "threshold": 0.155,
+  "rule": "flag when probability >= threshold",
+  "cost_ratio": "5:1 (missed readmission : unnecessary call)",
+  "split": {
+    "train": 69538,
+    "validation": 14899,
+    "test": 14906
+  },
+  "cv_training": {
+    "v1.0": {
+      "roc": 0.6682555404141903,
+      "pr": 0.2198755157064664
+    },
+    "v1.1": {
+      "roc": 0.6682479355693456,
+      "pr": 0.21970480295797695
+    },
+    "pr_diff": -0.0001707127484894988,
+    "pr_diff_sd": 0.00430536177937679,
+    "removed": [
+      "max_glu_serum",
+      "n_drugs_changed",
+      "diabetesMed",
+      "change"
+    ],
+    "strack_minus_chapters_pr": -0.00013307858044072084
+  },
+  "validation": {
+    "roc": 0.6800970073429076,
+    "pr": 0.23948952488975722,
+    "threshold": 0.155,
+    "flagged": 0.20102020269816767,
+    "recall": 0.40825958702064896,
+    "precision": 0.2310517529215359,
+    "band": [
+      0.155,
+      0.185
+    ],
+    "extra_cost_at_threshold": 0.003015350877193068,
+    "cost_min": {
+      "threshold": 0.175,
+      "flagged": 0.1395395664138533,
+      "recall": 0.32035398230088497,
+      "precision": 0.2611832611832612
+    },
+    "time_check_roc": {
+      "early": 0.6762895323868493,
+      "middle": 0.6860607567581858,
+      "late": 0.6774032038295865
+    }
+  },
+  "test": {
+    "roc": 0.6612003426402777,
+    "pr": 0.2134825679123017,
+    "brier": 0.09695817530155182,
+    "recall": 0.35609181871689227,
+    "precision": 0.20213832275309054,
+    "flagged": 0.20079162753253724,
+    "n": 14906,
+    "positives": 1699,
+    "mean_risk": 0.11317852139472961,
+    "observed_rate": 0.11398094726955588,
+    "roc_ci": [
+      0.6466537457356791,
+      0.6776538616133676
+    ],
+    "pr_ci": [
+      0.19002580967226393,
+      0.2398885071959469
+    ]
+  },
+  "test_v10": {
+    "roc": 0.6604696851104475,
+    "pr": 0.2113281378513176,
+    "recall": 0.36492054149499703,
+    "precision": 0.20509427720807144,
+    "flagged": 0.2028042399033946,
+    "threshold": 0.155
+  },
+  "seed": 42,
+  "xgboost_settings": {
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "max_depth": 4,
+    "min_child_weight": 10,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "eval_metric": "logloss",
+    "n_jobs": -1,
+    "random_state": 42
+  }
+}

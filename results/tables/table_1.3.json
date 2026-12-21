@@ -1,0 +1,78 @@
+{
+"number": "1.3",
+"title": "Validation checks run at every pipeline run",
+"columns": [
+"check",
+"observed",
+"expected",
+"result"
+],
+"rows": [
+[
+"Row count",
+"101,766",
+"101,766",
+"PASS"
+],
+[
+"Unique patients",
+"71,518",
+"71,518",
+"PASS"
+],
+[
+"Class <30",
+"11,357",
+"11,357",
+"PASS"
+],
+[
+"Class >30",
+"35,545",
+"35,545",
+"PASS"
+],
+[
+"Class NO",
+"54,864",
+"54,864",
+"PASS"
+],
+[
+"Duplicate rows",
+"0",
+"0",
+"PASS"
+],
+[
+"'?' left in the data",
+"0",
+"0",
+"PASS"
+],
+[
+"Readmitted values outside {<30, >30, NO}",
+"0",
+"0",
+"PASS"
+],
+[
+"Binary target equals (readmitted == '<30')",
+"0",
+"0",
+"PASS"
+],
+[
+"Codes absent from the official tables",
+"0",
+"0",
+"PASS"
+],
+[
+"time_in_hospital outside 1\u201314 days",
+"0",
+"0",
+"PASS"
+]
+]
+}

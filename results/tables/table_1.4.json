@@ -1,0 +1,61 @@
+{
+"number": "1.4",
+"title": "The ten required KPIs, encounter level unless stated",
+"columns": [
+"KPI",
+"numerator / denominator",
+"value"
+],
+"rows": [
+[
+"1. Total encounters",
+"rows of the curated dataset (no row removed)",
+"101,766"
+],
+[
+"2. Unique patients",
+"distinct patient_nbr",
+"71,518"
+],
+[
+"3. 30-day readmission rate",
+"11,357 / 101,766",
+"11.16 %"
+],
+[
+"4. Later readmission rate",
+"35,545 / 101,766",
+"34.93 %"
+],
+[
+"5. No readmission rate",
+"54,864 / 101,766",
+"53.91 %"
+],
+[
+"6. Any readmission rate",
+"46,902 / 101,766",
+"46.09 %"
+],
+[
+"7. Average length of stay",
+"mean time_in_hospital",
+"4.40 days"
+],
+[
+"8. Average medications",
+"mean num_medications",
+"16.02"
+],
+[
+"9. Repeat-patient share",
+"16,773 / 71,518",
+"23.45 %"
+],
+[
+"10. Patient-level 30-day rate",
+"8,834 / 71,518",
+"12.35 %"
+]
+]
+}

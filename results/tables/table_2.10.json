@@ -1,0 +1,42 @@
+{
+"number": "2.10",
+"title": "Fields deliberately left out of the model",
+"columns": [
+"left out",
+"reason"
+],
+"rows": [
+[
+"patient_nbr",
+"grouping key for the split; an identifier carries no clinical meaning"
+],
+[
+"readmitted, readmit_30",
+"the outcome"
+],
+[
+"encounters of the patient in the file",
+"partly created by the readmission itself (future information, Figure 1.3)"
+],
+[
+"race, gender",
+"sensitive attributes; kept aside to audit the model by group (section 4.5)"
+],
+[
+"weight",
+"96.9 % missing"
+],
+[
+"payer_code",
+"administrative, 39.6 % missing; not a clinical characteristic"
+],
+[
+"raw diag_1, diag_2, diag_3 codes",
+"700+ codes each; replaced by their chapter"
+],
+[
+"21 rarely used drugs",
+"summarised by n_drugs_used and n_drugs_changed"
+]
+]
+}

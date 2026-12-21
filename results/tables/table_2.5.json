@@ -1,0 +1,136 @@
+{
+"number": "2.5",
+"title": "<30 rate by prior inpatient, emergency and outpatient visits (0, 1, 2, 3+)",
+"columns": [
+"field",
+"group",
+"encounters",
+"readmitted_30",
+"rate_%",
+"ci_low_%",
+"ci_high_%",
+"note"
+],
+"rows": [
+[
+"inpatient visits, past year",
+"0",
+"67,630",
+"5,706",
+"8.4",
+"8.2",
+"8.6",
+""
+],
+[
+"inpatient visits, past year",
+"1",
+"19,521",
+"2,523",
+"12.9",
+"12.5",
+"13.4",
+""
+],
+[
+"inpatient visits, past year",
+"2",
+"7,566",
+"1,319",
+"17.4",
+"16.6",
+"18.3",
+""
+],
+[
+"inpatient visits, past year",
+"3+",
+"7,049",
+"1,809",
+"25.7",
+"24.7",
+"26.7",
+""
+],
+[
+"emergency visits, past year",
+"0",
+"90,383",
+"9,467",
+"10.5",
+"10.3",
+"10.7",
+""
+],
+[
+"emergency visits, past year",
+"1",
+"7,677",
+"1,102",
+"14.4",
+"13.6",
+"15.2",
+""
+],
+[
+"emergency visits, past year",
+"2",
+"2,042",
+"373",
+"18.3",
+"16.7",
+"20.0",
+""
+],
+[
+"emergency visits, past year",
+"3+",
+"1,664",
+"415",
+"24.9",
+"22.9",
+"27.1",
+""
+],
+[
+"outpatient visits, past year",
+"0",
+"85,027",
+"9,076",
+"10.7",
+"10.5",
+"10.9",
+""
+],
+[
+"outpatient visits, past year",
+"1",
+"8,547",
+"1,190",
+"13.9",
+"13.2",
+"14.7",
+""
+],
+[
+"outpatient visits, past year",
+"2",
+"3,594",
+"494",
+"13.7",
+"12.7",
+"14.9",
+""
+],
+[
+"outpatient visits, past year",
+"3+",
+"4,598",
+"597",
+"13.0",
+"12.0",
+"14.0",
+""
+]
+]
+}

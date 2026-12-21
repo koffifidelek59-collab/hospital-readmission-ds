@@ -1,0 +1,46 @@
+{
+"number": "3.2",
+"title": "Re-weighting changes the probabilities, not the ranking (validation set)",
+"columns": [
+"variant",
+"ROC-AUC",
+"PR-AUC",
+"Brier",
+"mean predicted risk_%",
+"observed rate_%"
+],
+"rows": [
+[
+"Logistic regression, unweighted",
+"0.6659",
+"0.2207",
+"0.0966",
+"11.4657",
+"11.3766"
+],
+[
+"Logistic regression, class_weight='balanced'",
+"0.6665",
+"0.2201",
+"0.2274",
+"47.0566",
+"11.3766"
+],
+[
+"XGBoost, unweighted",
+"0.6806",
+"0.2430",
+"0.0952",
+"11.4747",
+"11.3766"
+],
+[
+"XGBoost, scale_pos_weight=7.8",
+"0.6776",
+"0.2363",
+"0.2167",
+"45.2604",
+"11.3766"
+]
+]
+}

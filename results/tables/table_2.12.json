@@ -1,0 +1,46 @@
+{
+"number": "2.12",
+"title": "Baseline on the validation set: accuracy rewards doing nothing",
+"columns": [
+"rule",
+"accuracy",
+"precision",
+"recall",
+"F1",
+"flagged_%",
+"ROC-AUC",
+"PR-AUC"
+],
+"rows": [
+[
+"always predict 'no readmission'",
+"0.886",
+"0.000",
+"0.000",
+"0.000",
+"0.000",
+"0.500",
+"0.114"
+],
+[
+"logistic regression, threshold 0.5",
+"0.886",
+"0.451",
+"0.022",
+"0.042",
+"0.550",
+"0.663",
+"0.220"
+],
+[
+"logistic regression, threshold = base rate",
+"0.657",
+"0.178",
+"0.557",
+"0.270",
+"35.627",
+"0.663",
+"0.220"
+]
+]
+}

@@ -1,0 +1,41 @@
+{
+"number": "3.3",
+"title": "Finalists on the validation set (threshold-free metrics)",
+"columns": [
+"model",
+"settings",
+"ROC-AUC",
+"PR-AUC",
+"Brier"
+],
+"rows": [
+[
+"Logistic regression",
+"C=0.01",
+"0.6659",
+"0.2207",
+"0.0966"
+],
+[
+"Decision tree",
+"max_depth=8, min_samples_leaf=200",
+"0.6533",
+"0.2104",
+"0.0968"
+],
+[
+"Random forest",
+"max_depth=None, min_samples_leaf=20",
+"0.6782",
+"0.2357",
+"0.0962"
+],
+[
+"XGBoost",
+"n_estimators=600, learning_rate=0.03, max_depth=4, min_child_weight=10",
+"0.6806",
+"0.2430",
+"0.0952"
+]
+]
+}

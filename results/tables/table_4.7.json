@@ -1,0 +1,61 @@
+{
+"number": "4.7",
+"title": "Logistic regression: the ten largest odds ratios",
+"columns": [
+"encoded input",
+"odds ratio",
+"unit"
+],
+"rows": [
+[
+"number_inpatient",
+"1.378",
+"per standard deviation"
+],
+[
+"discharge_group_Home",
+"0.733",
+"vs. other levels (one-hot)"
+],
+[
+"diag_2_group_Neoplasms",
+"1.265",
+"vs. other levels (one-hot)"
+],
+[
+"discharge_group_Care facility",
+"1.237",
+"vs. other levels (one-hot)"
+],
+[
+"discharge_group_Other hospital",
+"1.215",
+"vs. other levels (one-hot)"
+],
+[
+"diag_1_group_Supplementary (V codes)",
+"1.213",
+"vs. other levels (one-hot)"
+],
+[
+"diag_3_group_Neoplasms",
+"1.186",
+"vs. other levels (one-hot)"
+],
+[
+"medical_specialty_group_Nephrology",
+"1.157",
+"vs. other levels (one-hot)"
+],
+[
+"diag_2_group_External causes (E codes)",
+"1.151",
+"vs. other levels (one-hot)"
+],
+[
+"diag_1_group_Musculoskeletal",
+"0.880",
+"vs. other levels (one-hot)"
+]
+]
+}

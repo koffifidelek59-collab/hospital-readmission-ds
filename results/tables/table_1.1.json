@@ -1,0 +1,406 @@
+{
+"number": "1.1",
+"title": "Data dictionary of diabetic_data.csv (49 columns)",
+"columns": [
+"column",
+"field group",
+"distinct values",
+"'?' count",
+"meaning",
+"role in the model"
+],
+"rows": [
+[
+"patient_nbr",
+"Identifier",
+"71,518",
+"0",
+"de-identified patient number; one patient can have several encounters",
+"grouping key only (split), never a feature"
+],
+[
+"race",
+"Patient profile",
+"6",
+"2,273",
+"race category recorded by the hospital",
+"excluded: sensitive, used for the subgroup audit"
+],
+[
+"gender",
+"Patient profile",
+"3",
+"0",
+"gender recorded by the hospital",
+"excluded: sensitive, used for the subgroup audit"
+],
+[
+"age",
+"Patient profile",
+"10",
+"0",
+"age band of 10 years, written [70-80)",
+"feature, middle of the band (years)"
+],
+[
+"weight",
+"Patient profile",
+"10",
+"98,569",
+"body weight band, pounds",
+"excluded: 96.9 % missing"
+],
+[
+"admission_type_id",
+"Admission / discharge",
+"8",
+"0",
+"type of admission, code of the official table (8 codes: emergency, urgent, elective ...)",
+"feature, grouped"
+],
+[
+"discharge_disposition_id",
+"Admission / discharge",
+"26",
+"0",
+"where the patient went at discharge, code of the official table (home, care facility, expired ...)",
+"feature, grouped; expired/hospice rows removed"
+],
+[
+"admission_source_id",
+"Admission / discharge",
+"17",
+"0",
+"where the patient came from, code of the official table (emergency room, referral, transfer ...)",
+"feature, grouped"
+],
+[
+"time_in_hospital",
+"Admission / discharge",
+"14",
+"0",
+"length of stay, days (1 to 14)",
+"feature"
+],
+[
+"payer_code",
+"Administrative",
+"18",
+"40,256",
+"payer of the stay (insurer, self-pay ...)",
+"excluded: administrative, 39.6 % missing"
+],
+[
+"medical_specialty",
+"Admission / discharge",
+"73",
+"49,949",
+"specialty of the admitting physician",
+"feature, 10 main specialties + Other + Not recorded"
+],
+[
+"num_lab_procedures",
+"Procedures / labs",
+"118",
+"0",
+"number of laboratory tests during the encounter",
+"feature"
+],
+[
+"num_procedures",
+"Procedures / labs",
+"7",
+"0",
+"number of procedures other than laboratory tests",
+"feature"
+],
+[
+"num_medications",
+"Medication",
+"75",
+"0",
+"number of distinct generic medications given during the encounter",
+"feature"
+],
+[
+"number_outpatient",
+"Prior utilisation",
+"39",
+"0",
+"outpatient visits of the patient in the year before the encounter",
+"feature"
+],
+[
+"number_emergency",
+"Prior utilisation",
+"33",
+"0",
+"emergency visits in the year before the encounter",
+"feature"
+],
+[
+"number_inpatient",
+"Prior utilisation",
+"21",
+"0",
+"inpatient stays in the year before the encounter",
+"feature"
+],
+[
+"diag_1",
+"Diagnosis",
+"717",
+"21",
+"primary diagnosis, ICD-9-CM code",
+"feature, ICD-9-CM chapter"
+],
+[
+"diag_2",
+"Diagnosis",
+"749",
+"358",
+"secondary diagnosis, ICD-9-CM code",
+"feature, ICD-9-CM chapter"
+],
+[
+"diag_3",
+"Diagnosis",
+"790",
+"1,423",
+"additional secondary diagnosis, ICD-9-CM code",
+"feature, ICD-9-CM chapter"
+],
+[
+"number_diagnoses",
+"Diagnosis",
+"16",
+"0",
+"number of diagnoses recorded",
+"feature"
+],
+[
+"max_glu_serum",
+"Procedures / labs",
+"4",
+"0",
+"glucose serum test result: >200, >300, Norm, or None (test not done)",
+"feature ('None' = Not measured)"
+],
+[
+"A1Cresult",
+"Procedures / labs",
+"4",
+"0",
+"HbA1c result: >8, >7, Norm, or None (test not done)",
+"feature ('None' = Not measured)"
+],
+[
+"metformin",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"feature"
+],
+[
+"repaglinide",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"nateglinide",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"chlorpropamide",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"glimepiride",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"acetohexamide",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"glipizide",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"glyburide",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"tolbutamide",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"pioglitazone",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"rosiglitazone",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"acarbose",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"miglitol",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"troglitazone",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"tolazamide",
+"Medication",
+"3",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"examide",
+"Medication",
+"1",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"citoglipton",
+"Medication",
+"1",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"insulin",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"feature"
+],
+[
+"glyburide-metformin",
+"Medication",
+"4",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"glipizide-metformin",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"glimepiride-pioglitazone",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"metformin-rosiglitazone",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"metformin-pioglitazone",
+"Medication",
+"2",
+"0",
+"diabetes drug: No, Steady, Up or Down",
+"summarised in two counts"
+],
+[
+"change",
+"Medication",
+"2",
+"0",
+"any change of diabetes medication (dosage or drug): Ch or No",
+"feature"
+],
+[
+"diabetesMed",
+"Medication",
+"2",
+"0",
+"any diabetes medication prescribed: Yes or No",
+"feature"
+],
+[
+"readmitted",
+"Target",
+"3",
+"0",
+"readmission: <30 days, >30 days, or NO record of readmission",
+"target source (<30 -> 1)"
+]
+]
+}

@@ -1,0 +1,94 @@
+{
+"number": "2.6",
+"title": "Code-to-group mapping of the diagnoses (documented in readmission.icd9_group)",
+"columns": [
+"ICD-9-CM codes",
+"group"
+],
+"rows": [
+[
+"001\u2013139",
+"Infectious"
+],
+[
+"140\u2013239",
+"Neoplasms"
+],
+[
+"240\u2013279",
+"Endocrine (not diabetes)"
+],
+[
+"280\u2013289",
+"Blood"
+],
+[
+"290\u2013319",
+"Mental"
+],
+[
+"320\u2013389",
+"Nervous system"
+],
+[
+"390\u2013459",
+"Circulatory"
+],
+[
+"460\u2013519",
+"Respiratory"
+],
+[
+"520\u2013579",
+"Digestive"
+],
+[
+"580\u2013629",
+"Genitourinary"
+],
+[
+"630\u2013679",
+"Pregnancy"
+],
+[
+"680\u2013709",
+"Skin"
+],
+[
+"710\u2013739",
+"Musculoskeletal"
+],
+[
+"740\u2013759",
+"Congenital"
+],
+[
+"760\u2013779",
+"Perinatal"
+],
+[
+"780\u2013799",
+"Symptoms, ill-defined"
+],
+[
+"800\u2013999",
+"Injury and poisoning"
+],
+[
+"250.xx",
+"Diabetes (taken out of Endocrine)"
+],
+[
+"V01\u2013V91",
+"Supplementary (V codes)"
+],
+[
+"E800\u2013E999",
+"External causes (E codes)"
+],
+[
+"?",
+"Missing"
+]
+]
+}

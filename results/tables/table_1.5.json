@@ -1,0 +1,26 @@
+{
+"number": "1.5",
+"title": "KPIs 7 and 8 by readmission group",
+"columns": [
+"readmitted group",
+"mean length of stay (days)",
+"mean medications"
+],
+"rows": [
+[
+"<30",
+"4.77",
+"16.90"
+],
+[
+">30",
+"4.50",
+"16.28"
+],
+[
+"NO",
+"4.25",
+"15.67"
+]
+]
+}

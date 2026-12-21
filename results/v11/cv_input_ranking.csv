@@ -1,0 +1,25 @@
+,mean |contribution|
+number_inpatient,0.30175096
+discharge_group,0.28138804
+diag_1_group,0.15614179
+diag_2_group,0.106000304
+diag_3_group,0.09709464
+medical_specialty_group,0.06642324
+number_diagnoses,0.057721727
+age_years,0.049869444
+time_in_hospital,0.048151035
+number_emergency,0.045226764
+admission_source_group,0.04413889
+n_drugs_used,0.042929817
+insulin,0.041051127
+num_medications,0.04094842
+num_lab_procedures,0.039068084
+A1Cresult,0.02761136
+metformin,0.026860455
+admission_type_group,0.019141216
+num_procedures,0.01884168
+number_outpatient,0.01397297
+max_glu_serum,0.010127795
+n_drugs_changed,0.008660464
+diabetesMed,0.0065700165
+change,0.004071371

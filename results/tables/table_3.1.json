@@ -1,0 +1,126 @@
+{
+"number": "3.1",
+"title": "Grouped 5-fold cross-validation on the training set (mean and standard deviation over folds)",
+"columns": [
+"model",
+"settings",
+"ROC-AUC",
+"ROC-AUC sd",
+"PR-AUC",
+"PR-AUC sd",
+"Brier",
+"chosen"
+],
+"rows": [
+[
+"Logistic regression",
+"C=0.01",
+"0.6568",
+"0.0068",
+"0.2047",
+"0.0107",
+"0.0975",
+"best of family"
+],
+[
+"Logistic regression",
+"C=0.1",
+"0.6542",
+"0.0072",
+"0.2044",
+"0.0097",
+"0.0975",
+""
+],
+[
+"Logistic regression",
+"C=1.0",
+"0.6535",
+"0.0073",
+"0.2040",
+"0.0094",
+"0.0975",
+""
+],
+[
+"Decision tree",
+"max_depth=4, min_samples_leaf=200",
+"0.6446",
+"0.0059",
+"0.1895",
+"0.0092",
+"0.0976",
+""
+],
+[
+"Decision tree",
+"max_depth=6, min_samples_leaf=200",
+"0.6474",
+"0.0078",
+"0.1959",
+"0.0083",
+"0.0976",
+""
+],
+[
+"Decision tree",
+"max_depth=8, min_samples_leaf=200",
+"0.6468",
+"0.0085",
+"0.1966",
+"0.0105",
+"0.0978",
+"best of family"
+],
+[
+"Random forest",
+"max_depth=10, min_samples_leaf=20",
+"0.6652",
+"0.0102",
+"0.2122",
+"0.0087",
+"0.0976",
+""
+],
+[
+"Random forest",
+"max_depth=None, min_samples_leaf=20",
+"0.6683",
+"0.0084",
+"0.2154",
+"0.0090",
+"0.0971",
+"best of family"
+],
+[
+"XGBoost",
+"n_estimators=300, learning_rate=0.05, max_depth=3, min_child_weight=1",
+"0.6679",
+"0.0072",
+"0.2198",
+"0.0072",
+"0.0965",
+""
+],
+[
+"XGBoost",
+"n_estimators=300, learning_rate=0.05, max_depth=5, min_child_weight=1",
+"0.6674",
+"0.0072",
+"0.2198",
+"0.0065",
+"0.0965",
+""
+],
+[
+"XGBoost",
+"n_estimators=600, learning_rate=0.03, max_depth=4, min_child_weight=10",
+"0.6683",
+"0.0075",
+"0.2199",
+"0.0086",
+"0.0965",
+"best of family"
+]
+]
+}

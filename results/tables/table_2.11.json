@@ -1,0 +1,42 @@
+{
+"number": "2.11",
+"title": "Patient-aware split (StratifiedGroupKFold, 20 folds, seed 42)",
+"columns": [
+"split",
+"encounters",
+"patients",
+"readmitted_30",
+"share of encounters_%",
+"rate_%",
+"role"
+],
+"rows": [
+[
+"train",
+"69,538",
+"48,988",
+"7,920",
+"70.00",
+"11.39",
+"fit the models; grouped 5-fold cross-validation"
+],
+[
+"validation",
+"14,899",
+"10,509",
+"1,695",
+"15.00",
+"11.38",
+"choose the threshold; compare final models"
+],
+[
+"test",
+"14,906",
+"10,493",
+"1,699",
+"15.00",
+"11.40",
+"used once, in Day 4, for the final evaluation"
+]
+]
+}

@@ -1,0 +1,48 @@
+{
+"number": "5.2",
+"title": "Integration test: five requests to POST /predict",
+"columns": [
+"request",
+"HTTP status",
+"probability",
+"decision",
+"top factors"
+],
+"rows": [
+[
+"encounter A (valid)",
+"200",
+"0.279",
+"flag for follow-up review",
+"inpatient stays in the past year (3) raises; discharge destination (Care facility) raises; secondary diagnosis group (Diabetes) raises"
+],
+[
+"encounter B (valid)",
+"200",
+"0.034",
+"no flag",
+"inpatient stays in the past year (0) lowers; discharge destination (Home) lowers; primary diagnosis group (Musculoskeletal) lowers"
+],
+[
+"length of stay 30 days (invalid)",
+"422",
+"",
+"rejected",
+"time_in_hospital: Input should be less than or equal to 14"
+],
+[
+"diagnosis 'heart' (invalid)",
+"422",
+"",
+"rejected",
+"diag_1: Value error, expected an ICD-9-CM code such as 428, 250.83, V57 or E888"
+],
+[
+"discharge code 11, expired (out of scope)",
+"422",
+"",
+"rejected",
+"out of scope: the discharge code means death or hospice care, after which the model was not trained to estimate a readmission"
+]
+]
+}

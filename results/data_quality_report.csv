@@ -1,0 +1,12 @@
+check,observed,expected,result
+Row count,101766,101766,PASS
+Unique patients,71518,71518,PASS
+Class <30,11357,11357,PASS
+Class >30,35545,35545,PASS
+Class NO,54864,54864,PASS
+Duplicate rows,0,0,PASS
+'?' left in the data,0,0,PASS
+"Readmitted values outside {<30, >30, NO}",0,0,PASS
+Binary target equals (readmitted == '<30'),0,0,PASS
+Codes absent from the official tables,0,0,PASS
+time_in_hospital outside 1–14 days,0,0,PASS

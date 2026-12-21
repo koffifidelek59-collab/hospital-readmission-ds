@@ -1,0 +1,51 @@
+{
+"number": "5.3",
+"title": "Acceptance checks of the brief (section 9.2) and of the integration",
+"columns": [
+"acceptance check",
+"evidence",
+"passed"
+],
+"rows": [
+[
+"No patient in both training and evaluation sets",
+"0 shared patients",
+"PASS"
+],
+[
+"Cross-validation folds grouped by patient",
+"5 folds, 0 shared patients",
+"PASS"
+],
+[
+"Test set not used for tuning or threshold",
+"test scored 1 time(s), after all choices",
+"PASS"
+],
+[
+"patient_nbr never a model input",
+"patient_nbr in features: False",
+"PASS"
+],
+[
+"No outcome information among the inputs",
+"readmitted / readmit_30 in features: False",
+"PASS"
+],
+[
+"Same preprocessing in training and API inference",
+"200 raw test encounters, max |difference| 1.4e-08",
+"PASS"
+],
+[
+"Results reproducible with the fixed seed",
+"refit from scratch, max |difference| 0.0e+00",
+"PASS"
+],
+[
+"Curated data pass the validation checks",
+"11 of 11 PASS",
+"PASS"
+]
+]
+}

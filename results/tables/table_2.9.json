@@ -1,0 +1,181 @@
+{
+"number": "2.9",
+"title": "The 24 model inputs (11 numeric, 13 categorical)",
+"columns": [
+"feature",
+"type",
+"source column",
+"preparation",
+"known at discharge?"
+],
+"rows": [
+[
+"age_years",
+"numeric",
+"age",
+"middle of the 10-year band",
+"yes"
+],
+[
+"time_in_hospital",
+"numeric",
+"time_in_hospital",
+"as recorded",
+"yes"
+],
+[
+"num_lab_procedures",
+"numeric",
+"num_lab_procedures",
+"as recorded",
+"yes"
+],
+[
+"num_procedures",
+"numeric",
+"num_procedures",
+"as recorded",
+"yes"
+],
+[
+"num_medications",
+"numeric",
+"num_medications",
+"as recorded",
+"yes"
+],
+[
+"number_outpatient",
+"numeric",
+"number_outpatient",
+"as recorded",
+"yes"
+],
+[
+"number_emergency",
+"numeric",
+"number_emergency",
+"as recorded",
+"yes"
+],
+[
+"number_inpatient",
+"numeric",
+"number_inpatient",
+"as recorded",
+"yes"
+],
+[
+"number_diagnoses",
+"numeric",
+"number_diagnoses",
+"as recorded",
+"yes"
+],
+[
+"n_drugs_used",
+"numeric",
+"23 drug columns",
+"count of drugs not 'No'",
+"yes"
+],
+[
+"n_drugs_changed",
+"numeric",
+"23 drug columns",
+"count of 'Up' or 'Down'",
+"yes"
+],
+[
+"admission_type_group",
+"categorical",
+"admission_type_id",
+"5 groups",
+"yes"
+],
+[
+"admission_source_group",
+"categorical",
+"admission_source_id",
+"5 groups",
+"yes"
+],
+[
+"discharge_group",
+"categorical",
+"discharge_disposition_id",
+"8 groups (expired and hospice removed)",
+"yes"
+],
+[
+"medical_specialty_group",
+"categorical",
+"medical_specialty",
+"10 + Other + Not recorded",
+"yes"
+],
+[
+"diag_1_group",
+"categorical",
+"diag_1",
+"ICD-9-CM chapter",
+"yes"
+],
+[
+"diag_2_group",
+"categorical",
+"diag_2",
+"ICD-9-CM chapter",
+"yes"
+],
+[
+"diag_3_group",
+"categorical",
+"diag_3",
+"ICD-9-CM chapter",
+"yes"
+],
+[
+"max_glu_serum",
+"categorical",
+"max_glu_serum",
+"'None' -> Not measured",
+"yes"
+],
+[
+"A1Cresult",
+"categorical",
+"A1Cresult",
+"'None' -> Not measured",
+"yes"
+],
+[
+"insulin",
+"categorical",
+"insulin",
+"as recorded",
+"yes"
+],
+[
+"metformin",
+"categorical",
+"metformin",
+"as recorded",
+"yes"
+],
+[
+"change",
+"categorical",
+"change",
+"as recorded",
+"yes"
+],
+[
+"diabetesMed",
+"categorical",
+"diabetesMed",
+"as recorded",
+"yes"
+]
+]
+}

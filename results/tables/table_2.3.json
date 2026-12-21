@@ -1,0 +1,106 @@
+{
+"number": "2.3",
+"title": "<30 rate by discharge disposition group",
+"columns": [
+"group",
+"encounters",
+"readmitted_30",
+"rate_%",
+"ci_low_%",
+"ci_high_%",
+"readmission possible?",
+"note"
+],
+"rows": [
+[
+"Outpatient or same hospital",
+"49",
+"11",
+"22.4",
+"13.0",
+"35.9",
+"yes",
+"small group (n < 500)"
+],
+[
+"Other hospital",
+"2,278",
+"393",
+"17.3",
+"15.8",
+"18.9",
+"yes",
+""
+],
+[
+"Care facility",
+"18,469",
+"3,014",
+"16.3",
+"15.8",
+"16.9",
+"yes",
+""
+],
+[
+"Left against advice",
+"623",
+"90",
+"14.4",
+"11.9",
+"17.4",
+"yes",
+""
+],
+[
+"Home with health service",
+"13,010",
+"1,653",
+"12.7",
+"12.1",
+"13.3",
+"yes",
+""
+],
+[
+"Not recorded",
+"4,680",
+"551",
+"11.8",
+"10.9",
+"12.7",
+"yes",
+""
+],
+[
+"Home",
+"60,234",
+"5,602",
+"9.3",
+"9.1",
+"9.5",
+"yes",
+""
+],
+[
+"Hospice",
+"771",
+"43",
+"5.6",
+"4.2",
+"7.4",
+"end-of-life care",
+""
+],
+[
+"Expired",
+"1,652",
+"0",
+"0.0",
+"0.0",
+"0.2",
+"no (death)",
+""
+]
+]
+}
