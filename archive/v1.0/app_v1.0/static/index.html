@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readmission risk prototype</title>
+<style>
+  :root { --navy:#3C3796; --crimson:#C2094B; --teal:#00A3B4; --green:#00A84F; --ink:#1A1718; --cream:#FEFBEA; --line:#D9D6C3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:#F7F6F0; }
+  header { background:var(--navy); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+  main { max-width:1040px; margin:0 auto; padding:20px 16px 40px; display:grid; grid-template-columns:1.25fr 1fr; gap:20px; }
+  @media (max-width: 820px) { main { grid-template-columns:1fr; } }
+  section { background:#fff; border:1px solid var(--line); border-left:4px solid var(--green); padding:16px 18px; }
+  h2 { font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--green); margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+  label { font-size:12px; display:flex; flex-direction:column; gap:4px; }
+  input, select { font-size:14px; padding:6px 8px; border:1px solid #BDB9A6; border-radius:3px; background:#fff; }
+  button { margin-top:14px; background:var(--crimson); color:#fff; border:0; padding:10px 18px; font-size:14px; font-weight:bold; cursor:pointer; }
+  .risk { font-size:42px; font-weight:bold; color:var(--navy); margin:4px 0; }
+  .flag { display:inline-block; padding:4px 10px; font-weight:bold; font-size:13px; }
+  .flag.on { background:#F4CFDB; color:var(--crimson); } .flag.off { background:#CDEBEF; color:#00606A; }
+  ul { padding-left:18px; font-size:14px; } .note { font-size:12px; color:#555; background:var(--cream); padding:8px 10px; border-left:3px solid #E8741E; }
+  .err { color:var(--crimson); font-size:13px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Readmission risk within 30 days: learning prototype</h1>
+  <p>AMDOR Analytics, programme 03. Estimates an association from historical data; not a clinical decision tool.</p>
+</header>
+<main>
+  <section>
+    <h2>Encounter at discharge</h2>
+    <form id="f" class="grid">
+      <label>Age band<select name="age"><option>[40-50)</option><option>[50-60)</option><option>[60-70)</option><option selected>[70-80)</option><option>[80-90)</option><option>[90-100)</option><option>[30-40)</option><option>[20-30)</option><option>[10-20)</option><option>[0-10)</option></select></label>
+      <label>Admission type<select name="admission_type_id"><option value="1">1 Emergency</option><option value="2">2 Urgent</option><option value="3">3 Elective</option><option value="6">6 Not recorded</option></select></label>
+      <label>Admission source<select name="admission_source_id"><option value="7">7 Emergency room</option><option value="1">1 Physician referral</option><option value="4">4 Transfer from a hospital</option><option value="17">17 Not recorded</option></select></label>
+      <label>Discharge disposition<select name="discharge_disposition_id"><option value="1">1 Home</option><option value="6">6 Home with health service</option><option value="3">3 Skilled nursing facility</option><option value="22">22 Rehab facility</option><option value="2">2 Another short-term hospital</option><option value="7">7 Left against advice</option></select></label>
+      <label>Length of stay (days)<input name="time_in_hospital" type="number" min="1" max="14" value="5"></label>
+      <label>Admitting specialty<input name="medical_specialty" value="InternalMedicine"></label>
+      <label>Inpatient stays, past year<input name="number_inpatient" type="number" min="0" value="2"></label>
+      <label>Emergency visits, past year<input name="number_emergency" type="number" min="0" value="0"></label>
+      <label>Outpatient visits, past year<input name="number_outpatient" type="number" min="0" value="0"></label>
+      <label>Number of diagnoses<input name="number_diagnoses" type="number" min="1" max="20" value="9"></label>
+      <label>Laboratory tests<input name="num_lab_procedures" type="number" min="0" value="45"></label>
+      <label>Procedures<input name="num_procedures" type="number" min="0" value="1"></label>
+      <label>Medications<input name="num_medications" type="number" min="0" value="18"></label>
+      <label>Primary diagnosis (ICD-9-CM)<input name="diag_1" value="428"></label>
+      <label>Secondary diagnosis<input name="diag_2" value="250.02"></label>
+      <label>Additional diagnosis<input name="diag_3" value="403"></label>
+      <label>HbA1c test<select name="A1Cresult"><option>None</option><option>Norm</option><option>&gt;7</option><option>&gt;8</option></select></label>
+      <label>Glucose serum test<select name="max_glu_serum"><option>None</option><option>Norm</option><option>&gt;200</option><option>&gt;300</option></select></label>
+      <label>Insulin<select name="insulin"><option>No</option><option selected>Steady</option><option>Up</option><option>Down</option></select></label>
+      <label>Metformin<select name="metformin"><option>No</option><option>Steady</option><option>Up</option><option>Down</option></select></label>
+      <label>Medication changed<select name="change"><option>No</option><option>Ch</option></select></label>
+      <label>Diabetes medication<select name="diabetesMed"><option>Yes</option><option>No</option></select></label>
+    </form>
+    <button id="go" type="button">Estimate</button>
+  </section>
+  <section>
+    <h2>Result</h2>
+    <div id="out"><p>Fill in the encounter and press <b>Estimate</b>.</p></div>
+    <p class="note">The estimate, the flag and the factors come from the model output only. They are not a diagnosis, a treatment recommendation or a clinical instruction.</p>
+  </section>
+</main>
+<script>
+const INTS = ["admission_type_id","admission_source_id","discharge_disposition_id","time_in_hospital","number_inpatient",
+  "number_emergency","number_outpatient","number_diagnoses","num_lab_procedures","num_procedures","num_medications"];
+document.getElementById("go").addEventListener("click", async () => {
+  const body = {};
+  new FormData(document.getElementById("f")).forEach((v, k) => { body[k] = INTS.includes(k) ? parseInt(v, 10) : (v === "" ? null : v); });
+  const out = document.getElementById("out");
+  try {
+    const r = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if (!r.ok) { out.innerHTML = `<p class="err">${JSON.stringify(j.detail, null, 1)}</p>`; return; }
+    const f = j.top_factors.map(x => `<li><b>${x.label}</b> (${x.value}) ${x.effect}</li>`).join("");
+    out.innerHTML = `<div class="risk">${(100 * j.probability).toFixed(1)} %</div>
+      <span class="flag ${j.predicted_class ? "on" : "off"}">${j.decision}</span>
+      <p>${j.meaning}</p><p><b>Inputs that moved this estimate most</b></p><ul>${f}</ul>
+      <p style="font-size:12px;color:#555">Threshold ${j.threshold}; model ${j.model_version}.</p>`;
+  } catch (e) { out.innerHTML = `<p class="err">The API did not answer: ${e}</p>`; }
+});
+</script>
+</body>
+</html>

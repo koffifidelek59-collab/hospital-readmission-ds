@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "probability_readmit_30d": 0.0652,
+  "predicted_class": 0,
+  "threshold": 0.155,
+  "message": "Estimated risk is below the follow-up threshold.",
+  "model_version": "readmission-ds-v1.1",
+  "disclaimer": "AMDOR Analytics learning prototype only. This estimate describes statistical associations in historical data and is not a diagnosis, treatment recommendation or clinical instruction."
+}
