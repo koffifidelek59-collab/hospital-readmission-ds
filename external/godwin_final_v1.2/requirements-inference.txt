@@ -1,0 +1,9 @@
+# Exact versions the final readmission model was fitted and saved with (the set AI Engineering runs).
+# Python 3.11
+scikit-learn==1.9.1
+xgboost==3.2.0
+pandas==3.1.2
+numpy==2.4.6
+joblib==1.6.0
+scipy==1.17.1
+threadpoolctl==3.8.0

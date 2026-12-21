@@ -1,0 +1,4 @@
+third,encounters,roc_auc,pr_auc,recall
+early,4969.0,0.6815,0.2118,0.3262
+middle,4968.0,0.6708,0.2356,0.3438
+late,4969.0,0.653,0.2346,0.3224

@@ -1,0 +1,289 @@
+{
+  "model_version": "readmission-ds-v1.2-final",
+  "model": "XGBoost (400 trees, depth 5, lr 0.05), 38 raw inputs (team: the 37-input version, 41 minus 4)",
+  "threshold": 0.16,
+  "threshold_rule": "minimum cost at 5 : 1 (missed : extra call) on validation; grid 0.020 to 0.600 step 0.005; flag rate reported, not targeted",
+  "inputs": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "age",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "medical_specialty",
+    "diag_1",
+    "diag_2",
+    "diag_3",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone"
+  ],
+  "excluded_fields": {
+    "patient_nbr": "grouping key only, never a feature",
+    "readmitted": "target source (post-outcome)",
+    "race": "sensitive attribute; kept for fairness checks only",
+    "gender": "sensitive attribute; removed in v1.1 (adds < 0.001 ROC-AUC); fairness checks only",
+    "weight": "96.9% missing",
+    "payer_code": "39.6% missing, administrative, missingness drifts strongly with row order",
+    "examide": "constant",
+    "citoglipton": "constant",
+    "max_glu_serum": "removed by grouped CV on train (team decision)",
+    "diabetesMed": "removed by grouped CV on train (team decision)",
+    "change": "removed by grouped CV on train (team decision)"
+  },
+  "excluded_discharge_ids": [
+    11,
+    13,
+    14,
+    19,
+    20,
+    21
+  ],
+  "allowed_values": {
+    "age": [
+      "[0-10)",
+      "[10-20)",
+      "[20-30)",
+      "[30-40)",
+      "[40-50)",
+      "[50-60)",
+      "[60-70)",
+      "[70-80)",
+      "[80-90)",
+      "[90-100)"
+    ],
+    "admission_type_id": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "discharge_disposition_id": [
+      "1",
+      "10",
+      "12",
+      "15",
+      "16",
+      "17",
+      "18",
+      "2",
+      "22",
+      "23",
+      "24",
+      "25",
+      "27",
+      "28",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "admission_source_id": [
+      "1",
+      "10",
+      "11",
+      "13",
+      "14",
+      "17",
+      "2",
+      "20",
+      "22",
+      "25",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "A1Cresult": [
+      ">7",
+      ">8",
+      "None",
+      "Norm"
+    ],
+    "metformin": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "repaglinide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "nateglinide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "chlorpropamide": [
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glimepiride": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "acetohexamide": [
+      "No"
+    ],
+    "glipizide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glyburide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "tolbutamide": [
+      "No",
+      "Steady"
+    ],
+    "pioglitazone": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "rosiglitazone": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "acarbose": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "miglitol": [
+      "Down",
+      "No",
+      "Steady"
+    ],
+    "troglitazone": [
+      "No",
+      "Steady"
+    ],
+    "tolazamide": [
+      "No",
+      "Steady"
+    ],
+    "insulin": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glyburide-metformin": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glipizide-metformin": [
+      "No",
+      "Steady"
+    ],
+    "glimepiride-pioglitazone": [
+      "No",
+      "Steady"
+    ],
+    "metformin-rosiglitazone": [
+      "No",
+      "Steady"
+    ],
+    "metformin-pioglitazone": [
+      "No"
+    ]
+  },
+  "numeric_ranges": {
+    "time_in_hospital": [
+      1,
+      14
+    ],
+    "num_lab_procedures": [
+      0,
+      264
+    ],
+    "num_procedures": [
+      0,
+      12
+    ],
+    "num_medications": [
+      0,
+      162
+    ],
+    "number_outpatient": [
+      0,
+      84
+    ],
+    "number_emergency": [
+      0,
+      152
+    ],
+    "number_inpatient": [
+      0,
+      42
+    ],
+    "number_diagnoses": [
+      0,
+      32
+    ]
+  },
+  "seed": 42,
+  "environment": {
+    "python": "3.11.15",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "split": "team split_assignment.csv; fitted on train only"
+}
